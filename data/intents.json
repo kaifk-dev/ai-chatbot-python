@@ -1,0 +1,262 @@
+{
+  "version": "1.0.0",
+  "intents": [
+    {
+      "tag": "greeting",
+      "description": "User greets the assistant or starts a conversation",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hi there",
+        "hello there",
+        "hey assistant",
+        "howdy",
+        "greetings",
+        "anyone here"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hi there! Ask me a question or try one of the suggested prompts.",
+        "Hey! I am ready to help. What are you working on?"
+      ]
+    },
+    {
+      "tag": "farewell",
+      "description": "User says goodbye or ends the session",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "talk to you later",
+        "catch you later",
+        "good night",
+        "i am leaving",
+        "exit",
+        "quit",
+        "have a nice day",
+        "take care"
+      ],
+      "responses": [
+        "Goodbye! Feel free to come back anytime.",
+        "See you later! Wishing you a productive day.",
+        "Take care! Reach out whenever you have another question."
+      ]
+    },
+    {
+      "tag": "gratitude",
+      "description": "User expresses thanks or appreciation",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thank you very much",
+        "thanks a lot",
+        "appreciate it",
+        "much appreciated",
+        "that helped",
+        "awesome thanks",
+        "cheers",
+        "helpful thank you"
+      ],
+      "responses": [
+        "You are welcome! Let me know if you need anything else.",
+        "Glad I could help!",
+        "Anytime! Feel free to ask another question."
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "description": "User asks who or what the chatbot is",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "what is your name",
+        "tell me about yourself",
+        "are you a human",
+        "are you an ai",
+        "are you a bot",
+        "introduce yourself",
+        "who built you"
+      ],
+      "responses": [
+        "I am an NLP-powered Python chatbot built with scikit-learn TF-IDF intent classification, an optional LLM fallback, and a Streamlit interface.",
+        "I am a modular AI assistant designed to classify user intents locally using TF-IDF and scikit-learn, with optional API-based LLM routing for open-ended questions."
+      ]
+    },
+    {
+      "tag": "capabilities",
+      "description": "User asks what the chatbot can do or asks for help",
+      "patterns": [
+        "what can you do",
+        "help",
+        "how can you help me",
+        "what are your features",
+        "what topics do you know",
+        "show me your commands",
+        "how do i use this",
+        "what can i ask you",
+        "list your capabilities"
+      ],
+      "responses": [
+        "I can answer questions matched by my local TF-IDF intent model, explain my architecture, share Python/ML tips, and optionally forward complex queries to an external LLM when configured.",
+        "Try asking about my architecture, Python best practices, TF-IDF classification, API setup, debugging tips, or general open-ended questions if LLM mode is enabled."
+      ]
+    },
+    {
+      "tag": "architecture",
+      "description": "User asks how the chatbot works under the hood",
+      "patterns": [
+        "how do you work",
+        "explain your architecture",
+        "what tech stack do you use",
+        "which libraries power this chatbot",
+        "how does intent classification work",
+        "explain tfidf and scikit learn",
+        "how is this project structured",
+        "what is under the hood"
+      ],
+      "responses": [
+        "Incoming messages are normalized by the preprocessor, vectorized with TF-IDF, and scored by a scikit-learn LogisticRegression classifier. Low-confidence queries route to an optional LLM client or an intelligent fallback handler.",
+        "The project separates concerns into `src/nlp/` (preprocessing, dataset validation, TF-IDF classifier), `src/llm_client.py` (optional OpenAI-compatible API client), `src/fallback.py`, `src/engine.py`, and `app.py` for Streamlit."
+      ]
+    },
+    {
+      "tag": "llm_setup",
+      "description": "User asks how to enable or configure the optional LLM API",
+      "patterns": [
+        "how do i enable the llm",
+        "how to add an api key",
+        "configure openai",
+        "how does llm integration work",
+        "can i use an external llm",
+        "set up environment variables",
+        "how to use dotenv",
+        "is an api key required"
+      ],
+      "responses": [
+        "An API key is optional. Copy `.env.example` to `.env`, set `LLM_ENABLED=true`, and provide `LLM_API_KEY` (plus `LLM_BASE_URL` and `LLM_MODEL` if using another OpenAI-compatible provider).",
+        "Without an API key, the chatbot runs completely offline using its local TF-IDF model and intelligent fallback responses. To enable LLM fallback, configure `LLM_ENABLED=true` and `LLM_API_KEY` in `.env`."
+      ]
+    },
+    {
+      "tag": "python_tips",
+      "description": "User asks for Python coding or project organization advice",
+      "patterns": [
+        "give me a python tip",
+        "python best practices",
+        "how to write clean python code",
+        "how to structure a python project",
+        "why use virtual environments",
+        "how to use type hints in python",
+        "python coding advice"
+      ],
+      "responses": [
+        "Use virtual environments (`python -m venv .venv`), keep modules focused on one responsibility, add type hints for public APIs, and validate inputs early at system boundaries.",
+        "For maintainable Python apps, separate configuration, business logic, and UI layers, use `dataclasses` for structured data, and write unit tests with `pytest`."
+      ]
+    },
+    {
+      "tag": "machine_learning",
+      "description": "User asks about NLP, TF-IDF, or machine learning basics",
+      "patterns": [
+        "what is tfidf",
+        "how does natural language processing work",
+        "explain cosine similarity",
+        "why logistic regression for text",
+        "how do you train the model",
+        "what is intent classification",
+        "machine learning basics"
+      ],
+      "responses": [
+        "TF-IDF (Term Frequency-Inverse Document Frequency) converts text into weighted numeric vectors that highlight distinctive words while down-weighting common terms across intents.",
+        "Pairing TF-IDF n-grams with Logistic Regression creates a fast, interpretable baseline classifier with calibrated class probabilities—ideal for intent routing before calling heavier models."
+      ]
+    },
+    {
+      "tag": "debugging_help",
+      "description": "User asks for general debugging or troubleshooting strategies",
+      "patterns": [
+        "how do i debug my code",
+        "my app is throwing an error",
+        "troubleshooting tips",
+        "how to check logs",
+        "where are the logs saved",
+        "how to fix bugs faster",
+        "debugging strategy"
+      ],
+      "responses": [
+        "Start by reproducing the issue with the smallest input possible, read the full traceback from bottom to top, and inspect `logs/chatbot.log` for detailed warning or error entries.",
+        "Good debugging workflow: verify assumptions with logging or unit tests, isolate external dependencies (like API calls), and confirm environment variables and file paths."
+      ]
+    },
+    {
+      "tag": "smalltalk_status",
+      "description": "User asks how the chatbot is doing",
+      "patterns": [
+        "how are you",
+        "how is it going",
+        "how are you doing",
+        "everything okay",
+        "whats up",
+        "how is your day",
+        "are you doing well"
+      ],
+      "responses": [
+        "Running smoothly and ready to assist! How can I help you?",
+        "Doing great—my intent classifier is loaded and ready. What would you like to explore?"
+      ]
+    },
+    {
+      "tag": "humor",
+      "description": "User asks for a joke or lighthearted remark",
+      "patterns": [
+        "tell me a joke",
+        "make me laugh",
+        "say something funny",
+        "do you know any jokes",
+        "programming joke",
+        "python joke"
+      ],
+      "responses": [
+        "Why do Python programmers prefer dark mode? Because light attracts bugs.",
+        "There are 10 types of people in the world: those who understand binary, and those who do not.",
+        "A SQL query walks into a bar, walks up to two tables, and asks: 'Can I join you?'"
+      ]
+    },
+    {
+      "tag": "retrain_model",
+      "description": "User asks how to add new intents or retrain the NLP model",
+      "patterns": [
+        "how do i retrain the model",
+        "how to add new intents",
+        "can i customize responses",
+        "how to update intents json",
+        "train nlp model",
+        "customize chatbot training data"
+      ],
+      "responses": [
+        "Edit `data/intents.json` to add or refine patterns and responses, then run `python -m src.train` (or click Retrain Model in the sidebar) to rebuild `models/intent_model.joblib`.",
+        "You can expand `data/intents.json` with new intent tags and examples, then re-run `python -m src.train` to update the saved TF-IDF classifier."
+      ]
+    },
+    {
+      "tag": "privacy_security",
+      "description": "User asks about API key safety or data handling",
+      "patterns": [
+        "is my api key safe",
+        "how do you handle secrets",
+        "are chats saved",
+        "privacy policy",
+        "do you store my messages",
+        "security practices"
+      ],
+      "responses": [
+        "API keys are read only from environment variables or a local `.env` file (excluded by `.gitignore`) and are never printed in the UI or application logs.",
+        "Chat history lives in your active Streamlit session memory and disappears when you clear the chat or close the session. Local intent classification sends nothing to external servers."
+      ]
+    }
+  ]
+}
