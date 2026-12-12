@@ -6,6 +6,16 @@ A modular, portfolio-ready conversational AI assistant built with **Python 3.12*
 
 ---
 
+## Technology Stack
+
+- **Language:** Python 3.12
+- **NLP & Machine Learning:** scikit-learn (`TfidfVectorizer`, `LogisticRegression`), Joblib
+- **Web Interface:** Streamlit
+- **HTTP & Configuration:** HTTPX, python-dotenv
+- **Testing & CI:** Pytest, GitHub Actions
+
+---
+
 ## Features
 
 - **Local NLP Intent Classification:** Normalizes user messages, extracts unigram/bigram TF-IDF features, and classifies intents with `LogisticRegression` paired with probability and cosine-similarity gating.
@@ -92,7 +102,7 @@ ai-chatbot-python/
 1. **Clone the repository and enter the project folder:**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/kaifk-dev/ai-chatbot-python.git
    cd ai-chatbot-python
    ```
 
@@ -187,7 +197,15 @@ Running `python -m src.train` on the bundled `data/intents.json` sample dataset 
 
 ---
 
-## Limitations
+## Automated Test & Verification Results
+
+- **Pytest Suite (`pytest -v`):** **25 passed** across classifier training/persistence, JSON dataset validation, contraction/normalization preprocessing, fallback heuristics, mocked OpenAI-compatible HTTP client (`httpx.MockTransport`), engine routing, and Streamlit `AppTest` UI smoke flows.
+- **GitHub Actions CI:** Automated workflow (`.github/workflows/ci.yml`) runs model training (`python -m src.train`) and `pytest -v` on Python 3.12.
+- **Live External LLM Testing:** Pending — disabled by default unless `LLM_ENABLED=true` and `LLM_API_KEY` are configured in `.env`.
+
+---
+
+## Known Limitations
 
 - **Closed-Set Local Classifier:** Without an external LLM configured, the TF-IDF classifier only answers intents represented in `data/intents.json`; out-of-scope queries trigger the local fallback responder.
 - **Small Sample Dataset:** The bundled `data/intents.json` (113 patterns across 14 intents) is a compact starter set; unseen phrasings can fall below confidence thresholds unless additional domain examples are added.
